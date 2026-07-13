@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakshi — Product Manager · Discovery, Strategy & AI</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F0E9;--bg-2:#F6F4EE;--surface:#FFFFFF;--surface-2:#FBFAF4;
+  --text:#1A1F1B;--muted:#63665C;--muted-2:#8A8A80;
+  --line:#E5E3D9;--line-2:#DAD7CB;
+  --green:#2C7A57;--teal:#15BC91;--ink-card:#181D1A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;position:relative}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.028;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--teal);color:#0A0A0C}
+
+/* ---------- uniform type system ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 44px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:400}
+.mlab{display:block;margin-bottom:16px}
+.mlab b{color:var(--teal);font-weight:500}
+.h1std{font-family:"Satoshi",sans-serif;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.02em}
+.h2std{font-family:"Satoshi",sans-serif;font-weight:700;font-size:clamp(27px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin-top:14px}
+.h3std{font-family:"Satoshi",sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
+.accent{color:var(--green)}
+.prose{font-size:17px;line-height:1.68;color:var(--muted);max-width:640px}
+.prose+.prose{margin-top:16px}
+.prose b,.lead b{color:var(--text);font-weight:600}
+.lead{font-family:"Satoshi",sans-serif;font-weight:500;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em;line-height:1.4;color:var(--text)}
+.page{display:none}
+.page.active{display:block}
+.section{padding:96px 0}
+.reveal{opacity:0;transform:translateY(20px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:46px;gap:20px}
+.shead .sub{font-size:15.5px;color:var(--muted);margin-top:14px;max-width:520px;line-height:1.6}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:100px;font-weight:500;font-size:15px;transition:.28s;cursor:pointer;border:1px solid transparent;font-family:inherit}
+.btn svg{width:15px;height:15px;transition:.28s}
+.btn-dark{background:var(--ink-card);color:#F3F1EA}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-dark:hover svg{transform:translate(2px,-2px)}
+.btn-lime{background:var(--teal);color:#0A0A0C}
+.btn-lime:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.btn-lime:hover svg{transform:translate(2px,-2px)}
+.btn-ghost{border-color:var(--line-2);color:var(--text)}
+.btn-ghost:hover{background:var(--surface-2);border-color:var(--muted-2)}
+.btn-ghost:hover svg{transform:translate(2px,-2px)}
+
+/* nav */
+nav.bar{position:fixed;top:20px;left:0;right:0;z-index:200;display:flex;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:4px;background:rgba(246,244,238,.85);backdrop-filter:blur(18px);border:1px solid var(--line-2);border-radius:100px;padding:7px 8px 7px 18px;box-shadow:0 12px 40px rgba(20,25,20,.09)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;margin-right:12px;cursor:pointer;letter-spacing:-.01em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(21,188,145,.16);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(21,188,145,.16)}50%{box-shadow:0 0 0 7px rgba(21,188,145,.05)}}
+.nlink{padding:9px 16px;border-radius:100px;font-size:14px;font-weight:500;color:var(--muted);transition:.22s;cursor:pointer;background:none;border:none;font-family:inherit}
+.nlink:hover{color:var(--text)}
+.nlink.active{background:rgba(20,25,20,.06);color:var(--text)}
+.ncta{padding:9px 18px;border-radius:100px;background:var(--ink-card);color:#F3F1EA;font-weight:500;font-size:14px;cursor:pointer;border:none;font-family:inherit;transition:.22s}
+.ncta:hover{background:#20261F}
+
+main{padding-top:136px}
+
+/* pills row */
+.hpills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.hpill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--surface);border-radius:100px;padding:7px 15px;font-size:13px;font-weight:500;color:var(--muted)}
+.hpill .dot{width:7px;height:7px}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1.12fr 0.88fr;gap:56px;align-items:center}
+.hero-copy{max-width:610px}
+.hero-two{font-family:"Satoshi",sans-serif;font-weight:500;font-size:clamp(18px,2vw,22px);line-height:1.5;margin-top:22px;color:var(--muted)}
+.hero-two b{color:var(--text);font-weight:600}
+.hero-visual{border-radius:18px;overflow:hidden;aspect-ratio:1/1.02;box-shadow:0 30px 70px rgba(20,25,20,.16);border:1px solid var(--line)}
+.hero-visual svg{width:100%;height:100%;display:block}
+.hero-note{font-size:13.5px;color:var(--muted-2);margin-top:16px}
+
+/* is this you */
+.qs-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);max-width:760px}
+.qs-item{display:grid;grid-template-columns:34px 1fr;gap:16px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line);transition:.25s}
+.qs-item:hover{background:var(--surface-2);padding-left:12px}
+.qs-item .qi{color:var(--teal);font-family:"JetBrains Mono",monospace;font-size:13px}
+.qs-item p{font-size:17px;color:var(--text);font-weight:500;line-height:1.5}
+
+/* services / pricing */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;transition:.3s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-3px);box-shadow:0 22px 46px rgba(20,25,20,.09);border-color:var(--line-2)}
+.svc.feat{grid-column:1/-1;background:var(--ink-card);color:#F3F1EA;border-color:#2a302b}
+.svc.feat .svc-desc{color:#B4B6AD}
+.svc.feat .svc-name{color:#F3F1EA}
+.svc-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.svc-name{font-family:"Satoshi",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.svc-price{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--teal);white-space:nowrap}
+.svc-desc{font-size:15px;color:var(--muted);line-height:1.62;margin-top:12px}
+.svc-desc b{color:inherit;font-weight:600}
+.svc-guarantee{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--teal);font-weight:500}
+.svc-intro{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#0A0A0C;background:var(--teal);border-radius:6px;padding:4px 9px;margin-left:4px}
+.svc-note{text-align:center;margin-top:34px}
+.svc-note p{font-size:16px;color:var(--muted);margin-bottom:18px}
+.svc-note b{color:var(--text)}
+
+/* how I think */
+.think-quote{font-family:"Satoshi",sans-serif;font-weight:500;font-size:clamp(21px,2.6vw,28px);line-height:1.4;letter-spacing:-.01em;max-width:720px}
+.think-quote .accent{font-weight:700}
+
+/* case cards */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.34s;cursor:pointer}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 28px 56px rgba(20,25,20,.10);border-color:var(--line-2)}
+.pimg{height:240px;overflow:hidden;position:relative}
+.pimg svg{width:100%;height:100%;display:block;transition:transform .5s ease}
+.pcard:hover .pimg svg{transform:scale(1.03)}
+.peng-fl{position:absolute;top:16px;left:16px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:rgba(255,255,255,.88);backdrop-filter:blur(4px);border-radius:7px;padding:5px 10px}
+.pfoot{padding:22px 26px 26px}
+.pfoot-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pt{font-family:"Satoshi",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.pm{font-size:13.5px;color:var(--muted-2);margin-top:3px}
+.parrow{width:42px;height:42px;border:1px solid var(--line-2);border-radius:50%;display:grid;place-items:center;flex:none;transition:.3s;color:var(--text)}
+.pcard:hover .parrow{background:var(--teal);border-color:var(--teal);color:#0A0A0C}
+.phook{font-size:14.5px;color:var(--muted);line-height:1.56;margin-top:12px}
+
+/* fit section */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fit{border-radius:18px;padding:30px;border:1px solid var(--line)}
+.fit.good{background:var(--surface)}
+.fit.bad{background:var(--bg-2)}
+.fit .fico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.fit.good .fico{background:rgba(21,188,145,.14);color:var(--green)}
+.fit.bad .fico{background:rgba(20,25,20,.06);color:var(--muted-2)}
+.fit h3{font-family:"Satoshi",sans-serif;font-weight:700;font-size:18px;margin-bottom:10px}
+.fit p{font-size:15px;color:var(--muted);line-height:1.62}
+
+/* about */
+.bio-grid{display:grid;grid-template-columns:0.82fr 1.4fr;gap:52px;align-items:start;margin-top:56px}
+.portrait{border-radius:16px;overflow:hidden;aspect-ratio:0.9;border:1px solid var(--line);box-shadow:0 24px 50px rgba(20,25,20,.12)}
+.portrait svg{width:100%;height:100%;display:block}
+.lesson{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.lesson:first-child{border-top:1px solid var(--line)}
+.lesson .ln{font-family:"Satoshi",sans-serif;font-weight:700;font-size:15.5px}
+.lesson p{font-size:15px;color:var(--muted);line-height:1.55}
+.explore-chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.pill-tag{border:1px solid var(--line-2);border-radius:100px;padding:6px 13px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+/* experience path */
+.tl{position:relative;margin-top:6px}
+.tl::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:1.5px;background:var(--line-2)}
+.titem{position:relative;padding-left:40px;padding-bottom:36px}
+.titem:last-child{padding-bottom:0}
+.titem::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg-2);border:2px solid var(--teal);box-shadow:0 0 0 4px var(--bg-2)}
+.thead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.trole{font-family:"Satoshi",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.tdate{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted-2);white-space:nowrap}
+.tstory{font-size:15.5px;color:var(--muted);line-height:1.65;margin-top:10px;max-width:640px}
+.tstory b{color:var(--text);font-weight:600}
+
+/* skills */
+.sk{border-top:1px solid var(--line)}
+.skr{display:grid;grid-template-columns:0.5fr 2fr;gap:30px;padding:24px 4px;border-bottom:1px solid var(--line);align-items:start}
+.skn{font-family:"Satoshi",sans-serif;font-weight:700;font-size:17px}
+.skt{display:flex;flex-wrap:wrap;gap:9px}
+
+/* split */
+.split{display:grid;grid-template-columns:0.66fr 2fr;gap:52px;align-items:start}
+.band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* contact */
+.hero-standfirst{font-size:18px;color:var(--muted);max-width:600px;margin-top:24px;line-height:1.65}
+.hero-standfirst b{color:var(--text);font-weight:600}
+.ct-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;margin-top:60px;align-items:start}
+.id-block{margin-bottom:32px}
+.id-name{font-family:"Satoshi",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.id-role{color:var(--muted);font-size:15px;margin-top:5px}
+.id-email{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:15.5px;font-weight:500;color:var(--text);transition:.2s;overflow-wrap:anywhere}
+.id-email:hover{color:var(--green)}
+.avail-block{margin-bottom:28px}
+.avail-block .mono{display:block;margin-bottom:9px}
+.avail-status{font-family:"Satoshi",sans-serif;font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:9px}
+.avail-status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(21,188,145,.18)}
+.avail-loc{color:var(--muted);font-size:14.5px;margin-top:6px}
+.iblock{margin-bottom:26px}
+.iblock .mono{display:block;margin-bottom:9px}
+.iblock p{font-size:15.5px;color:var(--muted);max-width:360px;line-height:1.6}
+.ct-socials{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:2px}
+.ct-socials a{color:var(--muted);font-weight:500;font-size:15px;transition:.2s}
+.ct-socials a:hover{color:var(--green)}
+.form{background:var(--surface);border:1px solid var(--line-2);border-radius:20px;padding:36px}
+.start-step{display:flex;gap:18px;margin-top:28px;padding-top:28px;border-top:1px solid var(--line-2)}
+.start-step:first-of-type{border-top:0;padding-top:0}
+.start-num{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;color:var(--teal);padding-top:4px;flex-shrink:0}
+.start-h{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+.start-p{color:var(--muted);line-height:1.65;margin:0 0 20px;font-size:15px}
+.form .mono{display:block;margin-bottom:26px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:20px}
+.field label{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);display:block;margin-bottom:9px}
+.field input,.field textarea{width:100%;border:1px solid var(--line-2);border-radius:11px;background:var(--bg-2);padding:14px 16px;font-family:inherit;font-size:15px;color:var(--text);transition:.2s}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(21,188,145,.12)}
+.field textarea{resize:vertical;min-height:116px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line-2);background:var(--bg-2);border-radius:100px;padding:9px 16px;font-size:13.5px;font-weight:500;cursor:pointer;transition:.2s;font-family:inherit;color:var(--muted)}
+.chip:hover{border-color:var(--muted-2);color:var(--text)}
+.chip.on{background:var(--teal);color:#0A0A0C;border-color:var(--teal)}
+.hint{font-size:12.5px;color:var(--muted-2);margin-top:10px}
+.send{width:100%;justify-content:center;margin-top:6px}
+
+/* cta */
+.cta{position:relative;overflow:hidden;border-radius:24px;padding:72px 58px;background:linear-gradient(140deg,#131318,#0C0C10);border:1px solid var(--line-2);color:#F3F1EA}
+.cta::before{content:"";position:absolute;top:-120px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(21,188,145,.15),transparent 65%);filter:blur(20px)}
+.cta-inner{position:relative;z-index:1}
+.cta h2{font-family:"Satoshi",sans-serif;font-size:clamp(30px,4.4vw,50px);font-weight:700;letter-spacing:-.02em;line-height:1.06;color:#F3F1EA}
+.cta p{color:#B4B6AD;max-width:440px;margin:20px 0 30px;font-size:16px}
+.cta .mono{color:rgba(243,241,234,.5)}
+.cta .accent{color:var(--teal)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:20px}
+.fmain{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:66px 0 48px}
+.fbig{font-family:"Satoshi",sans-serif;font-size:clamp(26px,3.4vw,38px);font-weight:500;letter-spacing:-.02em;line-height:1.12;max-width:500px}
+.femail{font-family:"Satoshi",sans-serif;font-size:18px;font-weight:700;margin-top:18px;display:block;letter-spacing:-.01em;overflow-wrap:anywhere}
+.socs{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.socs a{font-size:15.5px;font-weight:500;color:var(--muted);display:inline-flex;gap:5px;width:fit-content;transition:.2s}
+.socs a:hover{color:var(--green)}
+.fbased{font-size:17px;font-weight:600;margin-top:14px}
+.fbased span{display:block;font-size:13.5px;color:var(--muted-2);font-weight:400;margin-top:6px}
+.fbot{display:flex;justify-content:space-between;padding:22px 0 52px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted-2)}
+.fbot .r{font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:500;display:none}
+.modal.open{display:block}
+.modal-bg{position:absolute;inset:0;background:rgba(16,20,16,.5);backdrop-filter:blur(5px);animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(660px,92vw);max-height:88vh;overflow:auto;background:var(--surface);border-radius:22px;border:1px solid var(--line-2);box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.modal-img{height:230px;overflow:hidden}
+.modal-img svg{width:100%;height:100%;display:block}
+.modal-x{position:absolute;top:16px;right:16px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line-2);cursor:pointer;font-size:18px;line-height:1;color:var(--text);display:grid;place-items:center}
+.modal-x:hover{background:#fff}
+.modal-inner{padding:28px 34px 36px}
+.m-eng{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.m-title{font-family:"Satoshi",sans-serif;font-weight:700;font-size:27px;letter-spacing:-.01em;margin-top:8px}
+.m-body{font-size:15.5px;color:var(--muted);line-height:1.65;margin-top:14px}
+.m-insight{margin-top:18px;background:var(--bg-2);border-left:3px solid var(--teal);border-radius:0 12px 12px 0;padding:16px 18px}
+.m-insight .mi-lab{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:6px}
+.m-insight p{font-size:14.5px;color:var(--text);line-height:1.6}
+.m-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.m-doc{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#0A0A0C;padding:12px 22px;border-radius:100px;font-weight:500;font-size:14.5px;transition:.25s;cursor:pointer}
+.m-doc:hover{filter:brightness(1.06)}
+.m-doc svg{width:15px;height:15px;transition:.25s}
+.m-doc:hover svg{transform:translate(2px,-2px)}
+.m-hint{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+
+/* responsive */
+@media(max-width:920px){
+  .wrap{padding:0 22px}
+  main{padding-top:110px}
+  .section{padding:58px 0}
+  .hero-grid,.bio-grid,.ct-grid,.split,.skr,.fit-grid,.svc-grid{grid-template-columns:1fr}
+  .hero-grid{gap:32px}
+  .hero-visual{max-width:400px;aspect-ratio:1.1/1}
+  .svc.feat{grid-column:auto}
+  .pgrid{grid-template-columns:1fr}
+  .portrait{max-width:360px}
+  .cta{padding:46px 26px}
+  .fmain{grid-template-columns:1fr;gap:30px}
+  .pill{padding:6px 6px 6px 13px}
+  .brand{margin-right:6px;font-size:13px}
+  .nlink{padding:8px 11px;font-size:13px}
+  .shead{flex-direction:column;align-items:flex-start;gap:6px}
+  .lesson{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:520px){
+  .frow{grid-template-columns:1fr}
+  .fbot{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="pill">
+    <div class="brand" onclick="go('home')"><span class="dot"></span>sakshi</div>
+    <button class="nlink" data-nav="home" onclick="go('home')">Home</button>
+    <button class="nlink" data-nav="about" onclick="go('about')">About</button>
+    <button class="nlink" data-nav="work" onclick="go('work')">Work</button>
+    <a class="ncta" style="display:inline-block;text-decoration:none" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free call</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page active" id="home">
+  <div class="wrap" style="padding-top:6px">
+    <div class="hpills reveal">
+      <span class="hpill"><span class="dot"></span>Available for new projects</span>
+      <span class="hpill">Based in India · Working across US &amp; EU hours</span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="h1std reveal">Every product problem has <span class="accent">two versions.</span></h1>
+        <p class="hero-two reveal">The one your team is trying to solve. And <b>the one that's actually worth solving.</b> Founders who confuse the two burn months of engineering time building the wrong thing. My job is to make sure you don't.</p>
+        <p class="prose reveal" style="margin-top:20px">I help early-stage founders figure out <b>what to build, and whether AI actually belongs in it</b>, before engineering writes a line of code. A few years across product strategy, development, UX, and developer experience means I've watched products fail from every angle: wrong problem, wrong scope, wrong assumptions, wrong tech. <b>I catch those failures while they're still cheap to fix.</b></p>
+        <div class="reveal" style="display:flex;gap:13px;margin-top:32px;flex-wrap:wrap">
+          <a class="btn btn-dark" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free 30-minute discovery call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+          <a class="btn btn-ghost" onclick="go('work')">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-visual reveal"><svg viewBox="0 0 400 410" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0EEE4"/><stop offset="1" stop-color="#E4E8DC"/></linearGradient></defs><rect width="400" height="410" fill="url(#hb)"/><circle cx="286" cy="118" r="112" fill="#DFF2E8"/><g stroke="#D6DED4" stroke-width="1" opacity=".55"><line x1="0" y1="205" x2="400" y2="205"/><line x1="200" y1="0" x2="200" y2="410"/></g><text x="42" y="70" fill="#9A9A90" font-family="monospace" font-size="9" letter-spacing="1.6">VERSION ONE</text><g transform="rotate(-3 116 148)"><rect x="42" y="84" width="148" height="128" rx="12" fill="#fff" stroke="#DCE2D8"/><rect x="60" y="106" width="80" height="7" rx="3.5" fill="#D3DBD2"/><rect x="60" y="122" width="112" height="7" rx="3.5" fill="#E4E9E3"/><rect x="60" y="138" width="96" height="7" rx="3.5" fill="#E4E9E3"/><rect x="60" y="154" width="106" height="7" rx="3.5" fill="#E4E9E3"/><circle cx="116" cy="184" r="15" fill="#F1F0E8" stroke="#DCE2D8"/><path d="M110 178 l12 12 M122 178 l-12 12" stroke="#A9AEA4" stroke-width="2.4" stroke-linecap="round"/></g><text x="42" y="238" fill="#63665C" font-family="monospace" font-size="9">the one everyone solves</text><text x="228" y="70" fill="#2C7A57" font-family="monospace" font-size="9" letter-spacing="1.6">VERSION TWO</text><rect x="222" y="84" width="150" height="128" rx="12" fill="#2C7A57"/><rect x="240" y="106" width="80" height="7" rx="3.5" fill="#8FD8BC"/><rect x="240" y="122" width="112" height="7" rx="3.5" fill="rgba(255,255,255,.34)"/><rect x="240" y="138" width="96" height="7" rx="3.5" fill="rgba(255,255,255,.34)"/><rect x="240" y="154" width="106" height="7" rx="3.5" fill="rgba(255,255,255,.34)"/><circle cx="297" cy="184" r="16" fill="#15BC91"/><path d="M290 184 l5 5 l10 -12" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="222" y="238" fill="#2C7A57" font-family="monospace" font-size="9">the one worth solving</text><path d="M196 148 q14 -16 28 0" stroke="#15BC91" stroke-width="2.2" fill="none" stroke-dasharray="5 4" stroke-linecap="round"/><rect x="42" y="276" width="330" height="96" rx="14" fill="#fff" stroke="#DDE6DD"/><text x="62" y="304" fill="#9A9A90" font-family="monospace" font-size="9" letter-spacing="1.5">THE QUESTION</text><text x="62" y="334" fill="#2C7A57" font-family="Satoshi, monospace" font-size="19" font-weight="700">Why do we believe</text><text x="62" y="356" fill="#2C7A57" font-family="Satoshi, monospace" font-size="19" font-weight="700">that&apos;s the problem?</text><rect x="42" y="276" width="4" height="96" rx="2" fill="#15BC91"/></svg></div>
+    </div>
+    <p class="hero-note reveal">Based in India. I work remotely, across US and European hours.</p>
+  </div>
+
+  <!-- is this you -->
+  <div class="band" style="margin-top:80px">
+    <div class="wrap section">
+      <div class="split reveal">
+        <div><span class="mono mlab"><b>( 01 )</b> Is this you?</span><h2 class="h2std">If any of this sounds familiar,<br>we should talk.</h2></div>
+        <div class="qs-list">
+          <div class="qs-item"><span class="qi">→</span><p>You have an idea (or a half-built product) and you're not sure it solves the right problem.</p></div>
+          <div class="qs-item"><span class="qi">→</span><p>Someone keeps saying "we should add AI" and nobody can articulate why.</p></div>
+          <div class="qs-item"><span class="qi">→</span><p>Users are dropping off and everyone has a different theory.</p></div>
+          <div class="qs-item"><span class="qi">→</span><p>You're about to commit serious engineering time and want a second opinion first.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- work with me -->
+  <div class="wrap section">
+    <div class="shead reveal">
+      <div><span class="mono mlab"><b>( 02 )</b> Work with me</span><h2 class="h2std">Clear scope. Clear price.<br>Clear answer.</h2></div>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc feat">
+        <div class="svc-top"><span class="svc-name">AI Product Reality Check <span class="svc-intro">Intro rate · next 3 clients</span></span><span class="svc-price">$500 · 5 days</span></div>
+        <p class="svc-desc">A focused pressure-test of what you're building: the problem framing, the assumptions under it, and whether AI genuinely earns its place. You get a written teardown, an assumption map ranked by risk, a clear <b>build / validate / don't-build</b> call, and a walkthrough.</p>
+        <span class="svc-guarantee">✓ If it doesn't change at least one decision on your roadmap, you don't pay.</span>
+      </div>
+      <div class="svc">
+        <div class="svc-top"><span class="svc-name">Product Discovery Sprint</span><span class="svc-price">from $1,900 · 2–3 wks</span></div>
+        <p class="svc-desc">Separating what users say from what their behaviour reveals, before a dollar of engineering is spent. Assumptions rewritten as falsifiable tests, user interviews, MVP definition, and a roadmap with the reasoning attached. <b>The last founder who ran this was three weeks from building the wrong product. He never did.</b></p>
+      </div>
+      <div class="svc">
+        <div class="svc-top"><span class="svc-name">Pricing &amp; Packaging Teardown</span><span class="svc-price">from $1,500 · 1–2 wks</span></div>
+        <p class="svc-desc">Reading a pricing model from the outside and rebuilding what it should sell. I test whether your billing metric tracks both customer value and cost to serve, benchmark the market, then propose changes, each with its tradeoff and the one number that would validate it. <b>The Langfuse teardown is a full working sample.</b></p>
+      </div>
+      <div class="svc">
+        <div class="svc-top"><span class="svc-name">Developer Experience Audit</span><span class="svc-price">from $1,500 · 1–2 wks</span></div>
+        <p class="svc-desc">Docs, onboarding, and DX that cut support load and speed whole teams up. I map the developer journey to first successful call, audit the documentation, and hand back the friction points ranked by what they actually cost you.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-top"><span class="svc-name">Product Advisory</span><span class="svc-price">from $900/month</span></div>
+        <p class="svc-desc">Sequencing the bets that matter, and killing the ones that don't, with evidence. Async reviews of specs, roadmaps, and AI decisions, plus a weekly call.</p>
+      </div>
+    </div>
+    <div class="svc-note reveal">
+      <p><b>Not sure which fits?</b> Book the free call. Worst case, you leave with a sharper problem statement than you came with.</p>
+      <a class="btn btn-dark" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free discovery call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+    </div>
+  </div>
+
+  <!-- how I think -->
+  <div class="band">
+    <div class="wrap section">
+      <div class="split reveal">
+        <span class="mono mlab"><b>( 03 )</b> How I think</span>
+        <div>
+          <p class="think-quote">I don't trust the first version of a problem. If a founder tells me <em>"users are dropping off because onboarding is broken,"</em> my first question isn't "how's the onboarding?" It's <span class="accent">"why do we believe onboarding is the problem?"</span></p>
+          <p class="prose" style="margin-top:22px">That question has saved clients more engineering time than any feature I've ever recommended. Teams rarely struggle because they lack ideas. They struggle because <b>everyone in the room is quietly solving a slightly different version of the same problem</b>. So I spend more time on assumptions than solutions. Once the problem is clear, the right decisions get cheap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- selected work -->
+  <div class="wrap section">
+    <div class="shead reveal">
+      <div><span class="mono mlab"><b>( 04 )</b> Selected work</span><h2 class="h2std">Every project started with a question,<br>not a feature request.</h2></div>
+      <a class="btn btn-ghost" onclick="go('work')">See all four <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+    </div>
+    <div class="pgrid" id="homeCases"></div>
+  </div>
+
+  <!-- fit -->
+  <div class="wrap section" style="padding-top:0">
+    <div class="shead reveal"><div><span class="mono mlab"><b>( 05 )</b> Fit</span><h2 class="h2std">Who this is for<br>(and who it isn't).</h2></div></div>
+    <div class="fit-grid reveal">
+      <div class="fit good">
+        <div class="fico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>A good fit</h3>
+        <p>Early-stage founders (pre-seed to Series A) who want their assumptions challenged before they build, and who treat "don't build this" as a valuable answer.</p>
+      </div>
+      <div class="fit bad">
+        <div class="fico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div>
+        <h3>Not a good fit</h3>
+        <p>Teams looking for cheap execution hands, someone to rubber-stamp a decision that's already been made, or "just add AI" without asking whether it should be.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- cta -->
+  <div class="wrap section" style="padding-top:0">
+    <div class="cta reveal"><div class="cta-inner">
+      <span class="mono"><b style="color:var(--teal)">( 06 )</b> Next step</span>
+      <h2 style="margin-top:16px">Let's start with your product,<br><span class="accent">not my services.</span></h2>
+      <p>The first call is free, 30 minutes, and has one goal: getting your problem statement sharper than it was before the call.</p>
+      <a class="btn btn-lime" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free 30-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+    </div></div>
+  </div>
+
+  <div class="fmount"></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="about">
+  <div class="wrap">
+    <div class="hpills reveal">
+      <span class="hpill">About</span>
+      <span class="hpill">The person behind the work</span>
+    </div>
+    <h1 class="h1std reveal">Products don't fail<br>inside <span class="accent">one discipline.</span></h1>
+
+    <div class="bio-grid">
+      <div class="portrait reveal"><svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0EEE4"/><stop offset="1" stop-color="#E4E8DC"/></linearGradient></defs><rect width="400" height="440" fill="url(#pb)"/><circle cx="200" cy="180" r="145" fill="#DFF2E8"/><g transform="translate(24 0)"><path d="M300 250 q-7 -44 -2 -84 q11 38 2 84Z" fill="#7FBFA0"/><path d="M300 244 q20 -33 46 -44 q-17 33 -46 44Z" fill="#5EA985"/><path d="M297 244 q-26 -28 -50 -35 q20 28 50 35Z" fill="#8FCBAD"/><rect x="293" y="242" width="11" height="46" rx="5" fill="#3E8863"/><rect x="277" y="284" width="42" height="28" rx="7" fill="#D8933F"/><rect x="277" y="284" width="42" height="7" rx="3.5" fill="#C07F2F"/></g><g><path d="M252 276 h40 l-4 30 h-32Z" fill="#fff" stroke="#DCE2D8"/><path d="M292 282 q13 2 11 11 q-2 8 -12 7" stroke="#DCE2D8" fill="none" stroke-width="2"/><path d="M256 280 h32 l-1 6 h-30Z" fill="#EAF4EF"/><ellipse cx="272" cy="308" rx="22" ry="5" fill="#DCE3DA"/><path d="M264 266 q4 -8 0 -14 M276 266 q4 -8 0 -14" stroke="#CBD8CC" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g><rect x="24" y="310" width="352" height="13" rx="4" fill="#B79A6B"/><rect x="24" y="321" width="352" height="6" fill="#A5854F" opacity=".55"/><g transform="rotate(-2 150 232)"><rect x="58" y="150" width="184" height="160" rx="10" fill="#fff" stroke="#DCE2D8"/><line x1="58" y1="178" x2="242" y2="178" stroke="#EDF1EB"/><text x="76" y="171" fill="#9A9A90" font-family="monospace" font-size="8.5" letter-spacing="1.4">ASSUMPTIONS</text><circle cx="82" cy="200" r="5" fill="none" stroke="#C3CCC3" stroke-width="1.6"/><rect x="96" y="196" width="104" height="7" rx="3.5" fill="#E4E9E3"/><circle cx="82" cy="226" r="5" fill="none" stroke="#C3CCC3" stroke-width="1.6"/><rect x="96" y="222" width="86" height="7" rx="3.5" fill="#E4E9E3"/><circle cx="82" cy="252" r="5" fill="#15BC91"/><path d="M79.4 252 l1.9 1.9 l3.5 -4.2" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="96" y="248" width="112" height="7" rx="3.5" fill="#2C7A57"/><circle cx="82" cy="278" r="5" fill="none" stroke="#C3CCC3" stroke-width="1.6"/><rect x="96" y="274" width="72" height="7" rx="3.5" fill="#E4E9E3"/><path d="M214 262 q14 7 20 -5" stroke="#15BC91" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 3"/></g><g transform="rotate(7 232 170)"><rect x="198" y="136" width="68" height="68" rx="4" fill="#FBF3D8" stroke="#EFE4BE"/><text x="213" y="176" fill="#B08A2E" font-family="Satoshi, monospace" font-size="24" font-weight="700">why?</text><rect x="214" y="186" width="36" height="5" rx="2.5" fill="#E7D9A8"/></g><text x="58" y="360" fill="#9A9A90" font-family="monospace" font-size="9.5" letter-spacing="1.3">ASSUMPTIONS BEFORE SOLUTIONS</text><line x1="58" y1="372" x2="146" y2="372" stroke="#15BC91" stroke-width="2"/></svg></div>
+      <div class="reveal">
+        <span class="mono mlab"><b>( 01 )</b> Background</span>
+        <p class="lead" style="margin-bottom:20px">I've never been comfortable staying inside one job title. Not because I collect roles, but because <b>products don't fail inside one discipline.</b></p>
+        <p class="prose">Over the past few years I've worked in development, UX design, technical documentation, and product strategy, and each changed how I see products:</p>
+        <div style="margin-top:20px">
+          <div class="lesson"><span class="ln">Development</span><p>taught me what "small change" actually costs.</p></div>
+          <div class="lesson"><span class="ln">Design</span><p>taught me users don't read minds, or docs.</p></div>
+          <div class="lesson"><span class="ln">Documentation</span><p>taught me that if you can't explain a product clearly, the product usually isn't clear.</p></div>
+          <div class="lesson"><span class="ln">AI</span><p>taught me the interesting decisions are usually about restraint: knowing which parts have to be <em>correct</em>, and keeping the model away from those.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- currently -->
+  <div class="band" style="margin-top:70px">
+    <div class="wrap section">
+      <div class="split reveal">
+        <span class="mono mlab"><b>( 02 )</b> Currently</span>
+        <div>
+          <p class="lead">I'm researching how AI products should be <b>designed, evaluated, priced, and adopted.</b></p>
+          <div class="explore-chips">
+            <span class="pill-tag">AI Agents</span><span class="pill-tag">Multi-Agent Systems</span><span class="pill-tag">MCP</span><span class="pill-tag">RAG</span><span class="pill-tag">AI Evaluation &amp; Observability</span><span class="pill-tag">Langfuse</span><span class="pill-tag">AI API Pricing</span><span class="pill-tag">Human–AI Collaboration</span><span class="pill-tag">Voice Interfaces</span>
+          </div>
+          <p class="prose">Not because it's trending, but because I kept running into the same question in every product conversation: <b>where does AI actually earn its place?</b> I build things to find out. The Langfuse teardown and API Docs Copilot both came out of this.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- experience path -->
+  <div class="wrap section">
+    <div class="shead reveal"><div><span class="mono mlab"><b>( 03 )</b> Experience</span><h2 class="h2std">The path so far.</h2><p class="sub">I started by building. Every step taught me a different way products fail. <b style="color:var(--text)">That's the real qualification.</b></p></div></div>
+    <div class="tl reveal">
+      <div class="titem">
+        <div class="thead"><div class="trole">Independent Product &amp; Web Consultant</div><span class="tdate">2023 – 2024</span></div>
+        <p class="tstory">Worked with founders from idea to execution: discovery, MVP planning, design, and full-stack development. That's where I learned the most expensive mistake in early products isn't bad code. <b>It's confident code in the wrong direction.</b> One of those engagements became the Platform → Wedge story: a company redirected before any engineering was committed.</p>
+      </div>
+      <div class="titem">
+        <div class="thead"><div class="trole">PM, Documentation &amp; Developer Experience · Vymo</div><span class="tdate">2024</span></div>
+        <p class="tstory">Moved to where Product, Engineering, and Developer Experience collide, owning API documentation and developer onboarding. Writing docs for developers taught me something no PM course does: <b>if you can't explain a product clearly, the product isn't clear.</b></p>
+      </div>
+      <div class="titem">
+        <div class="thead"><div class="trole">Product Manager · Only Maldives</div><span class="tdate">2025</span></div>
+        <p class="tstory">Ran product discovery end to end. Journey mapping, stakeholder workshops, competitor research, turning conflicting inputs into <b>decisions a team could actually act on.</b></p>
+      </div>
+      <div class="titem">
+        <div class="thead"><div class="trole">Independent AI Product Research</div><span class="tdate">2026 – Present</span></div>
+        <p class="tstory">Gone deep on the question I think matters most this decade: <b>how AI products should be designed, evaluated, and priced.</b> The Langfuse teardown and API Docs Copilot are what that research looks like in practice, and it's what I now bring to every client engagement.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- skills -->
+  <div class="band">
+    <div class="wrap section">
+      <div class="shead reveal"><div><span class="mono mlab"><b>( 04 )</b> Skills</span><h2 class="h2std">The toolkit.</h2></div></div>
+      <div class="sk reveal">
+        <div class="skr"><div class="skn">Product</div><div class="skt"><span class="pill-tag">Product Strategy</span><span class="pill-tag">Product Discovery</span><span class="pill-tag">User Research</span><span class="pill-tag">Roadmapping</span><span class="pill-tag">Prioritization</span><span class="pill-tag">Product Analytics</span><span class="pill-tag">Pricing Strategy</span><span class="pill-tag">Go-to-Market</span><span class="pill-tag">MVP Planning</span></div></div>
+        <div class="skr"><div class="skn">AI</div><div class="skt"><span class="pill-tag">AI Product Management</span><span class="pill-tag">Prompt Engineering</span><span class="pill-tag">AI Workflows</span><span class="pill-tag">AI Evaluation</span><span class="pill-tag">RAG</span><span class="pill-tag">AI UX</span></div></div>
+        <div class="skr"><div class="skn">Technical</div><div class="skt"><span class="pill-tag">JavaScript</span><span class="pill-tag">React</span><span class="pill-tag">Node.js</span><span class="pill-tag">MongoDB</span><span class="pill-tag">REST APIs</span><span class="pill-tag">Git</span><span class="pill-tag">Docker</span><span class="pill-tag">Kubernetes</span><span class="pill-tag">Postman</span></div></div>
+        <div class="skr"><div class="skn">Design</div><div class="skt"><span class="pill-tag">UX Research</span><span class="pill-tag">Wireframing</span><span class="pill-tag">Prototyping</span><span class="pill-tag">Figma</span><span class="pill-tag">Interaction Design</span><span class="pill-tag">Design Systems</span></div></div>
+        <div class="skr"><div class="skn">Communication</div><div class="skt"><span class="pill-tag">Technical Writing</span><span class="pill-tag">API Documentation</span><span class="pill-tag">Developer Relations</span><span class="pill-tag">Stakeholder Communication</span><span class="pill-tag">Cross-functional Collaboration</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- outside work -->
+  <div class="wrap section">
+    <div class="split reveal">
+      <span class="mono mlab"><b>( 05 )</b> Outside work</span>
+      <div>
+        <p class="prose" style="font-size:18px;color:var(--text)">You'll usually find me doing one of three things: trying a new AI tool, travelling somewhere for the food, or wondering why a product made a particular decision.</p>
+        <p class="prose">I genuinely enjoy understanding how people think. Different cultures, different products, different behaviours, they all teach me something. Lately I've been slightly obsessed with making <span class="accent" style="font-weight:600">Idli Shakshouka</span>, which turned out much better than it had any right to.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section" style="padding-top:0">
+    <div class="cta reveal"><div class="cta-inner">
+      <h2>Working on something<br>worth <span class="accent">questioning?</span></h2>
+      <div style="margin-top:28px"><a class="btn btn-lime" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a></div>
+    </div></div>
+  </div>
+
+  <div class="fmount"></div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="page" id="work">
+  <div class="wrap">
+    <div class="hpills reveal">
+      <span class="hpill">Case studies</span>
+      <span class="hpill">Real engagements &amp; working case studies</span>
+    </div>
+    <h1 class="h1std reveal">Every project started with <span class="accent">a question.</span></h1>
+    <p class="hero-standfirst reveal">Not a feature request. Some are real client engagements; others are independent case studies built to explore hard problems in AI, developer experience, and product strategy. <b>Tap any project for the full story.</b></p>
+    <div class="pgrid reveal" id="workCases" style="margin-top:50px"></div>
+  </div>
+
+  <div class="wrap section">
+    <div class="cta reveal"><div class="cta-inner">
+      <h2>Curious how I'd<br>approach <span class="accent">yours?</span></h2>
+      <p>A fresh idea to validate or an AI feature that isn't landing: the first move is the same. Get the problem right.</p>
+      <a class="btn btn-lime" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+    </div></div>
+  </div>
+
+  <div class="fmount"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="contact">
+  <div class="wrap">
+    <div class="hpills reveal">
+      <span class="hpill"><span class="dot"></span>First call is free · 30 minutes</span>
+      <span class="hpill">Replies within one business day</span>
+    </div>
+    <h1 class="h1std reveal">Let's start with your product,<br><span class="accent">not my services.</span></h1>
+    <p class="hero-standfirst reveal">Tell me what you're building, where you're stuck, and what's at stake. The call has one goal: <b>getting your problem statement sharper than it was before.</b> If I can help, I'll say how, and why. If I can't, I'll tell you that too, and you'll still leave with a clearer problem.</p>
+
+    <div class="ct-grid">
+      <div class="reveal">
+        <span class="mono mlab"><b>( 01 )</b> Direct</span>
+        <div class="id-block">
+          <div class="id-name">Sakshi</div>
+          <div class="id-role">Product Manager · Discovery, strategy &amp; AI</div>
+          <a class="id-email" href="mailto:hello.workwithsakshi@gmail.com">hello.workwithsakshi@gmail.com <span>→</span></a>
+        </div>
+        <div class="avail-block">
+          <span class="mono">Availability</span>
+          <div class="avail-status">Available now</div>
+          <div class="avail-loc">Based in India · US &amp; EU hours</div>
+        </div>
+        <div class="iblock"><span class="mono">Best fit</span><p>Early-stage founders (pre-seed to Series A) who want their assumptions challenged before they build.</p></div>
+        <div class="iblock"><span class="mono">Not a fit</span><p>Cheap execution hands, rubber-stamping decisions, or "just add AI" without asking whether it should be.</p></div>
+        <div class="iblock"><span class="mono">Find me</span><div class="ct-socials"><a href="https://www.linkedin.com/in/sakshi023/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/itissakshi" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.behance.net/sakshi023" target="_blank" rel="noopener">Behance ↗</a><a href="https://sakshi023.hashnode.dev/" target="_blank" rel="noopener">Hashnode ↗</a></div></div>
+      </div>
+
+      <div class="form reveal">
+        <span class="mono"><b style="color:var(--teal)">( 02 )</b> Two ways to start</span>
+
+        <div class="start-step">
+          <span class="start-num">01</span>
+          <div>
+            <h3 class="start-h">Book the call</h3>
+            <p class="start-p">30 minutes, free. One goal: getting your problem statement sharper than it was before the call. If I can help, I'll say how and why. If I can't, I'll tell you that too.</p>
+            <a class="btn btn-dark" id="calLink" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free 30-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+          </div>
+        </div>
+
+        <div class="start-step">
+          <span class="start-num">02</span>
+          <div>
+            <h3 class="start-h">Or just email me</h3>
+            <p class="start-p">Tell me what you're building, where you're stuck, and what's at stake. A few honest lines beat a long brief. I reply within one business day.</p>
+            <a class="btn btn-lime" href="mailto:hello.workwithsakshi@gmail.com?subject=Project%20inquiry&amp;body=What%20I'm%20building%3A%0A%0AWhere%20I'm%20stuck%3A%0A%0AWhat's%20at%20stake%3A%0A%0AWhat%20I'm%20looking%20at%20(Reality%20Check%20%2F%20Discovery%20Sprint%20%2F%20Pricing%20Teardown%20%2F%20DX%20Audit%20%2F%20Advisory%20%2F%20Not%20sure)%3A%0A%0A">Email me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+            <p class="hint" style="margin-top:14px">Not sure which engagement fits? Say so. That's what the call is for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fmount"></div>
+</section>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-bg" onclick="closeModal()"></div>
+  <div class="modal-card">
+    <button class="modal-x" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-img" id="mImg"></div>
+    <div class="modal-inner">
+      <div class="m-eng" id="mEng"></div>
+      <div class="m-title" id="mTitle"></div>
+      <p class="m-body" id="mBody"></p>
+      <div class="m-insight"><span class="mi-lab">The insight</span><p id="mInsight"></p></div>
+      <div class="m-cta">
+        <a class="m-doc" id="mDoc" target="_blank" rel="noopener"><span id="mDocLabel">Read the case study</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+        <span class="m-hint">Interactive&nbsp;↗ &nbsp;opens in a new tab</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- case art ---------- */
+var ART=[
+'<svg viewBox="0 0 460 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF2EC"/><stop offset="1" stop-color="#F4F3EC"/></linearGradient></defs><rect width="460" height="250" fill="url(#g1)"/><text x="34" y="50" fill="#9A9A90" font-family="monospace" font-size="9" letter-spacing="1.5">ALL-IN-ONE</text><g fill="#CBE0D2"><rect x="34" y="58" width="32" height="32" rx="7"/><rect x="72" y="58" width="32" height="32" rx="7"/><rect x="34" y="96" width="32" height="32" rx="7"/><rect x="72" y="96" width="32" height="32" rx="7"/></g><path d="M120 94 h30 m-9 -6 l9 6 l-9 6" stroke="#15BC91" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="50" fill="#2C7A57" font-family="monospace" font-size="9" letter-spacing="1.5">THE WEDGE</text><rect x="170" y="58" width="104" height="70" rx="11" fill="#2C7A57"/><circle cx="196" cy="93" r="13" fill="#15BC91"/><path d="M190 93 l4 4 l8 -9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="216" y="82" width="44" height="7" rx="3.5" fill="#8FD8BC"/><rect x="216" y="96" width="30" height="7" rx="3.5" fill="rgba(255,255,255,.4)"/><rect x="300" y="56" width="126" height="74" rx="12" fill="#fff" stroke="#DDE6DD"/><text x="316" y="94" fill="#2C7A57" font-family="Satoshi, monospace" font-size="30" font-weight="700">15/18</text><text x="316" y="112" fill="#63665C" font-family="monospace" font-size="9">raised no-shows</text><text x="34" y="178" fill="#9A9A90" font-family="monospace" font-size="9" letter-spacing="1.5">18 INTERVIEWS</text><g transform="translate(38 200)"><circle cx="0" r="6" fill="#15BC91"/><circle cx="22" r="6" fill="#15BC91"/><circle cx="44" r="6" fill="#15BC91"/><circle cx="66" r="6" fill="#15BC91"/><circle cx="88" r="6" fill="#15BC91"/><circle cx="110" r="6" fill="#15BC91"/><circle cx="132" r="6" fill="#15BC91"/><circle cx="154" r="6" fill="#15BC91"/><circle cx="176" r="6" fill="#15BC91"/><circle cx="198" r="6" fill="#15BC91"/><circle cx="220" r="6" fill="#15BC91"/><circle cx="242" r="6" fill="#15BC91"/><circle cx="264" r="6" fill="#15BC91"/><circle cx="286" r="6" fill="#15BC91"/><circle cx="308" r="6" fill="#15BC91"/><circle cx="330" r="6" fill="none" stroke="#BBC6BB" stroke-width="1.5"/><circle cx="352" r="6" fill="none" stroke="#BBC6BB" stroke-width="1.5"/><circle cx="374" r="6" fill="none" stroke="#BBC6BB" stroke-width="1.5"/></g><text x="38" y="228" fill="#63665C" font-family="monospace" font-size="10">no-show pain · unprompted, every segment</text></svg>',
+'<svg viewBox="0 0 460 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2EA"/><stop offset="1" stop-color="#F5F3EC"/></linearGradient></defs><rect width="460" height="250" fill="url(#g2)"/><g><rect x="46" y="150" width="70" height="60" rx="8" fill="#CFE3D4"/><rect x="132" y="118" width="70" height="92" rx="8" fill="#A9D6BF"/><rect x="218" y="92" width="70" height="118" rx="8" fill="#5EAE85"/><rect x="304" y="60" width="70" height="150" rx="8" fill="#2C7A57"/></g><line x1="40" y1="128" x2="384" y2="128" stroke="#15BC91" stroke-width="2" stroke-dasharray="6 5"/><rect x="300" y="108" width="118" height="26" rx="13" fill="#fff" stroke="#DDE6DD"/><text x="314" y="125" fill="#2C7A57" font-family="monospace" font-size="11">same usage</text><text x="52" y="234" fill="#63665C" font-family="monospace" font-size="11">$29</text><text x="316" y="234" fill="#63665C" font-family="monospace" font-size="11">$2,499</text></svg>',
+'<svg viewBox="0 0 460 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDF1EA"/><stop offset="1" stop-color="#F4F3EC"/></linearGradient></defs><rect width="460" height="250" fill="url(#g4)"/><rect x="34" y="40" width="170" height="170" rx="12" fill="#fff" stroke="#DBE3DC"/><rect x="256" y="40" width="170" height="170" rx="12" fill="#fff" stroke="#DBE3DC"/><g font-family="monospace"><rect x="50" y="60" width="90" height="7" rx="3.5" fill="#CBD8CC"/><rect x="50" y="78" width="130" height="7" rx="3.5" fill="#E2E8E2"/><rect x="50" y="96" width="110" height="7" rx="3.5" fill="#E2E8E2"/><rect x="50" y="114" width="120" height="7" rx="3.5" fill="#E2E8E2"/><rect x="272" y="60" width="90" height="7" rx="3.5" fill="#CBD8CC"/><rect x="272" y="78" width="130" height="7" rx="3.5" fill="#E2E8E2"/><rect x="266" y="92" width="150" height="16" rx="4" fill="#FBE3D2"/><rect x="272" y="96" width="110" height="7" rx="3.5" fill="#E8A06A"/><rect x="272" y="118" width="120" height="7" rx="3.5" fill="#E2E8E2"/></g><circle cx="230" cy="125" r="20" fill="#2C7A57"/><path d="M223 125 l5 5 l9 -11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="150" y="182" width="160" height="26" rx="13" fill="#fff" stroke="#DDE6DD"/><text x="166" y="199" fill="#2C7A57" font-family="monospace" font-size="11">1 breaking · safe to ship</text></svg>',
+'<svg viewBox="0 0 460 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9F1EF"/><stop offset="1" stop-color="#F4F3EC"/></linearGradient></defs><rect width="460" height="250" fill="url(#g3)"/><rect x="34" y="38" width="122" height="174" rx="20" fill="#fff" stroke="#D9E2DD"/><rect x="46" y="50" width="98" height="150" rx="12" fill="#EAF4EF"/><circle cx="95" cy="92" r="25" fill="none" stroke="#D3E7DA" stroke-width="7"/><circle cx="95" cy="92" r="25" fill="none" stroke="#15BC91" stroke-width="7" stroke-linecap="round" stroke-dasharray="118 60" transform="rotate(-90 95 92)"/><text x="95" y="97" fill="#2C7A57" font-family="Satoshi, monospace" font-size="15" font-weight="700" text-anchor="middle">OK</text><g><circle cx="63" cy="150" r="9" fill="#CFE9DC"/><circle cx="85" cy="150" r="9" fill="#A9DCC4"/><circle cx="107" cy="150" r="9" fill="#15BC91"/><circle cx="129" cy="150" r="9" fill="#CFE9DC"/></g><rect x="58" y="172" width="74" height="7" rx="3.5" fill="#D6E3DA"/><g transform="translate(198 80)"><path d="M38 0 L74 15 V50 C74 78 56 96 38 106 C20 96 2 78 2 50 V15 Z" fill="#2C7A57"/><path d="M24 52 l9 10 l19 -23" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="184" y="210" fill="#2C7A57" font-family="monospace" font-size="10">GUARDRAIL · blocks false calm</text><g><circle cx="392" cy="92" r="19" fill="#CFE3D4"/><circle cx="392" cy="86" r="6" fill="#fff" opacity=".75"/><circle cx="392" cy="152" r="19" fill="#A9D6BF"/><circle cx="392" cy="146" r="6" fill="#fff" opacity=".75"/></g><line x1="286" y1="108" x2="366" y2="94" stroke="#B9C4B9" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="286" y1="120" x2="366" y2="150" stroke="#B9C4B9" stroke-width="1.5" stroke-dasharray="4 4"/><text x="360" y="200" fill="#63665C" font-family="monospace" font-size="10">family</text></svg>'
+];
+
+var CASES=[
+  {title:"Platform → Wedge",eng:"Client engagement",meta:"Product Discovery · 3-week sprint",doc:"case-discovery-sprint.html",docLabel:"Read the case study",
+   hook:"A pre-seed founder was three weeks from building an all-in-one platform. 18 interviews said nobody would switch.",
+   body:"Over a 3-week discovery sprint, 18 interviews said nobody would switch, but 15 of 18 raised a pain nobody asked about: no-shows. He killed the platform before a dollar of engineering was spent and built the wedge instead.",
+   insight:"The value wasn't the verdict. It was keeping the search wide enough to catch a problem nobody hired me to find."},
+  {title:"Langfuse Pricing Teardown",eng:"Self-initiated",meta:"Pricing Strategy · working sample",doc:"case-langfuse-pricing.html",docLabel:"Read the teardown",
+   hook:"A structural teardown of Langfuse's public pricing, worked the way I would internally.",
+   body:"Test the meter against value and cost, then propose changes, each with its tradeoff and the one metric that would validate it.",
+   insight:"Langfuse meters usage beautifully, but the tier ladder sells the wrong thing. Included usage is identical across all three paid tiers, so the $29 → $2,499 climb buys compliance, not capacity, and strands exactly the mid-market teams they should want most."},
+  {title:"API Docs Copilot",eng:"Self-initiated · built solo",meta:"Developer Tool · in the open",doc:"case-api-docs-copilot.html",docLabel:"Read the working notebook",
+   hook:"A browser tool that reads two versions of an API spec and tells you exactly what will break your customers.",
+   body:"My first version let the LLM decide. It was wrong in the worst possible way: confidently. So I killed it and rebuilt deterministic-first.",
+   insight:"Most of this AI product is not AI, and that was the entire point. The whole skill in AI product work is knowing what not to hand the model."},
+  {title:"FamAlly",eng:"Self-initiated",meta:"AI Product concept · health",doc:"case-famally.html",docLabel:"Read the case study",
+   hook:"An AI care companion concept for elderly parents living alone, and the faraway kids who worry.",
+   body:"The senior's daily loop stays dead simple; the intelligence hides behind it.",
+   insight:"In a health context, the model is never trusted alone. When it wrote \"nothing to worry about\" on a day with two risk flags, a deterministic guardrail blocked it. A boring true sentence beats a warm false one."}
+];
+
+function cardHTML(c,i){
+  return '<div class="pcard reveal" onclick="openCase('+i+')">'
+    +'<div class="pimg"><span class="peng-fl">'+c.eng+'</span>'+ART[i]+'</div>'
+    +'<div class="pfoot"><div class="pfoot-top"><div><div class="pt">'+c.title+'</div><div class="pm">'+c.meta+'</div></div>'
+    +'<div class="parrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></div></div>'
+    +'<p class="phook">'+c.hook+'</p></div>'
+  +'</div>';
+}
+document.getElementById('homeCases').innerHTML=[0,1].map(function(i){return cardHTML(CASES[i],i)}).join('');
+document.getElementById('workCases').innerHTML=CASES.map(function(c,i){return cardHTML(c,i)}).join('');
+
+function openCase(i){
+  var c=CASES[i];
+  document.getElementById('mImg').innerHTML=ART[i];
+  document.getElementById('mEng').textContent=c.eng;
+  document.getElementById('mTitle').textContent=c.title;
+  document.getElementById('mBody').textContent=c.hook+' '+c.body;
+  document.getElementById('mInsight').textContent=c.insight;
+  document.getElementById('mDocLabel').textContent=c.docLabel;
+  var d=document.getElementById('mDoc');if(c.doc){d.href=c.doc;d.style.display='inline-flex'}else{d.style.display='none'}
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+/* footer */
+var footer='<footer><div class="wrap">'
+  +'<div class="fmain">'
+    +'<div><span class="mono">( Say hello )</span><div class="fbig">Let\'s start with your product, not my services.</div><a class="femail" href="mailto:hello.workwithsakshi@gmail.com">hello.workwithsakshi@gmail.com</a></div>'
+    +'<div><span class="mono">( Elsewhere )</span><div class="socs"><a href="https://www.linkedin.com/in/sakshi023/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/itissakshi" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.behance.net/sakshi023" target="_blank" rel="noopener">Behance ↗</a><a href="https://sakshi023.hashnode.dev/" target="_blank" rel="noopener">Hashnode ↗</a></div></div>'
+    +'<div><span class="mono">( Availability )</span><div class="fbased">Available now<span>Based in India · US &amp; EU hours</span></div></div>'
+  +'</div>'
+  +'<div class="fbot"><span>© 2026 Sakshi. Built to ask the hard questions early.</span><span class="r">Portfolio · 2026</span></div>'
++'</div></footer>';
+document.querySelectorAll('.fmount').forEach(function(m){m.innerHTML=footer});
+
+/* routing */
+function go(page){
+  closeModal();
+  document.querySelectorAll('.page').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(page).classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(function(n){n.classList.toggle('active',n.dataset.nav===page)});
+  window.scrollTo({top:0,behavior:'instant'});
+  runReveals();
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0.1});
+function runReveals(){
+  requestAnimationFrame(function(){
+    document.querySelectorAll('.page.active .reveal').forEach(function(el,i){
+      if(el.getBoundingClientRect().top<window.innerHeight){setTimeout(function(){el.classList.add('in')},i*50)}
+      else io.observe(el);
+    });
+  });
+}
+
+
+go('home');
+</script>
+<script type="text/javascript">
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "discovery-call", {origin:"https://cal.com"});
+Cal.ns["discovery-call"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+</script>
+</body>
+</html>
