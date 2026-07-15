@@ -3,12 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sakshi — Product Manager · Discovery, Strategy & AI</title>
+<title>Sakshi | Product Strategy &amp; AI Consultant for Early-Stage Founders</title>
+<meta name="description" content="I help early-stage founders decide what to build — and whether AI actually belongs in it — before engineering starts. Product discovery, AI strategy, and pricing for pre-seed to Series A teams.">
+<meta name="author" content="Sakshi">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sakshi — Product Strategy &amp; AI Consultant">
+<meta property="og:description" content="I help early-stage founders decide what to build — and whether AI actually belongs in it — before engineering starts.">
+<meta property="og:site_name" content="Sakshi">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sakshi — Product Strategy &amp; AI Consultant">
+<meta name="twitter:description" content="Helping early-stage founders figure out what to build, and whether AI belongs in it, before engineering starts.">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+*,*::before,*::after{box-sizing:border-box}
 :root{
   --bg:#F1F0E9;--bg-2:#F6F4EE;--surface:#FFFFFF;--surface-2:#FBFAF4;
   --text:#1A1F1B;--muted:#63665C;--muted-2:#8A8A80;
@@ -23,7 +38,7 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--teal);color:#0A0A0C}
 
 /* ---------- uniform type system ---------- */
-.wrap{max-width:1180px;margin:0 auto;padding:0 44px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:clamp(22px,5vw,44px);padding-right:clamp(22px,5vw,44px);box-sizing:border-box;width:100%}
 .mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);font-weight:400}
 .mlab{display:block;margin-bottom:16px}
 .mlab b{color:var(--teal);font-weight:500}
@@ -37,7 +52,7 @@ a{color:inherit;text-decoration:none}
 .lead{font-family:"Satoshi",sans-serif;font-weight:500;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.01em;line-height:1.4;color:var(--text)}
 .page{display:none}
 .page.active{display:block}
-.section{padding:96px 0}
+.section{padding-top:96px;padding-bottom:96px}
 .reveal{opacity:0;transform:translateY(20px)}
 .reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .shead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:46px;gap:20px}
@@ -262,9 +277,8 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 
 /* responsive */
 @media(max-width:920px){
-  .wrap{padding:0 22px}
   main{padding-top:110px}
-  .section{padding:58px 0}
+  .section{padding-top:58px;padding-bottom:58px}
   .hero-grid,.bio-grid,.ct-grid,.split,.skr,.fit-grid,.svc-grid{grid-template-columns:1fr}
   .hero-grid{gap:32px}
   .hero-visual{max-width:400px;aspect-ratio:1.1/1}
@@ -273,17 +287,102 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .portrait{max-width:360px}
   .cta{padding:46px 26px}
   .fmain{grid-template-columns:1fr;gap:30px}
-  .pill{padding:6px 6px 6px 13px}
-  .brand{margin-right:6px;font-size:13px}
-  .nlink{padding:8px 11px;font-size:13px}
-  .shead{flex-direction:column;align-items:flex-start;gap:6px}
+  .pill{padding:6px 7px 6px 14px;gap:5px}
+  .brand{margin-right:8px;font-size:13px}
+  .nlink{padding:8px 13px;font-size:13px}
+  .shead{flex-direction:column;align-items:flex-start;gap:22px;margin-bottom:34px}
   .lesson{grid-template-columns:1fr;gap:4px}
 }
-@media(max-width:520px){
-  .frow{grid-template-columns:1fr}
-  .fbot{flex-direction:column;gap:8px}
-}
+.ncta-short{display:none}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ---- overflow guards: grid/flex children must be shrinkable ---- */
+.split>*,.pgrid>*,.svc-grid>*,.fit-grid>*,.shead>*,.hero-grid>*,.bio-grid>*,.ct-grid>*,.skr>*,.fmain>*,.qs-item>*{min-width:0}
+.svc-top,.thead{flex-wrap:wrap}
+h1,h2,h3,p,.trole,.svc-name{overflow-wrap:break-word}
+
+/* ================= MOBILE REBUILD ================= */
+@media(max-width:640px){
+  html,body{overflow-x:hidden;max-width:100vw}
+  svg,img{max-width:100%;height:auto}
+
+  /* ---- floating nav moves to the BOTTOM ---- */
+  nav.bar{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:0 10px}
+  .pill{width:100%;max-width:470px;justify-content:space-between;gap:5px;
+        padding:6px 6px 6px 10px;border-radius:100px;
+        background:rgba(246,244,238,.94);backdrop-filter:blur(20px);
+        box-shadow:0 10px 34px rgba(20,25,20,.16)}
+  .brand{font-size:clamp(11px,3.2vw,13px);margin:0;padding-right:2px;flex:0 0 auto}
+  .nlink{flex:1 1 auto;min-width:0;text-align:center;padding:9px 6px;
+         font-size:clamp(11px,3.1vw,13px);border-radius:100px}
+  .ncta{flex:0 0 auto;padding:9px clamp(11px,3.5vw,15px);
+        font-size:clamp(11px,3.1vw,13px);white-space:nowrap}
+  .ncta-long{display:none}
+  .ncta-short{display:inline}
+
+  /* content: nav is at bottom now, so free the top and pad the bottom */
+  main{padding-top:26px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+  /* ---- fluid type ---- */
+  .h1std{font-size:clamp(27px,8vw,38px)}
+  .h2std{font-size:clamp(23px,6.6vw,32px)}
+  .hero-two{font-size:clamp(15px,4.4vw,17px)}
+  .fbig{font-size:clamp(20px,5.8vw,26px)}
+  .prose,.tstory,.sub{font-size:clamp(14px,3.9vw,15.5px)}
+  .start-h{font-size:clamp(17px,5vw,19px)}
+
+  /* ---- layout & spacing ---- */
+
+  /* "Is this you?" list: shrink the arrow gutter so text gets room */
+  .qs-list{max-width:100%}
+  .qs-item{grid-template-columns:16px 1fr;gap:10px;padding:18px 2px}
+  .qs-item:hover{padding-left:2px;background:transparent}
+  .qs-item p{font-size:clamp(14.5px,4.1vw,16px);line-height:1.55}
+  .qs-item .qi{font-size:11px}
+
+  /* cards & rows: comfortable inner padding */
+  .fit{padding:22px 20px;border-radius:16px}
+  .svc{padding:22px 20px}
+  .skr{gap:8px}
+  .titem{padding-left:26px;padding-bottom:28px}
+  .titem::before{width:11px;height:11px;top:6px}
+  .section{padding-top:clamp(40px,11vw,58px);padding-bottom:clamp(40px,11vw,58px)}
+  .cta{padding:clamp(28px,8vw,40px) clamp(16px,5vw,24px);border-radius:20px}
+  .form{padding:clamp(18px,5vw,26px)}
+  .hpills{gap:8px;margin-bottom:20px}
+  .hero-grid{gap:26px}
+
+  /* buttons: full-width tap targets */
+  .btn{width:100%;justify-content:center;padding:15px 18px;font-size:15px}
+  .btn-ghost{width:100%}
+
+  /* stack paired rows */
+  .svc-top,.thead{flex-direction:column;align-items:flex-start;gap:4px}
+  .start-step{gap:12px;margin-top:20px;padding-top:20px}
+  .shead .btn-ghost{margin-top:2px}
+
+  /* visuals */
+  .hero-visual,.portrait{max-width:100%;border-radius:16px}
+  .fbot{flex-direction:column;gap:8px;align-items:flex-start}
+  footer{padding-bottom:10px}
+}
+
+/* very small phones (SE, Fold cover) */
+@media(max-width:370px){
+  .brand{display:none}
+  .pill{gap:4px;padding:5px 5px 5px 6px}
+  .nlink{padding:9px 4px;font-size:11px}
+  .ncta{font-size:11px;padding:8px 11px}
+  .h1std{font-size:25px}
+}
+
+/* landscape phones: keep the bottom nav from eating the screen */
+@media(max-width:920px) and (max-height:450px){
+  nav.bar{bottom:8px}
+  main{padding-bottom:70px}
+}
+/* ================= END MOBILE REBUILD ================= */
 </style>
 </head>
 <body>
@@ -294,7 +393,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
     <button class="nlink" data-nav="home" onclick="go('home')">Home</button>
     <button class="nlink" data-nav="about" onclick="go('about')">About</button>
     <button class="nlink" data-nav="work" onclick="go('work')">Work</button>
-    <a class="ncta" style="display:inline-block;text-decoration:none" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'>Book a free call</a>
+    <a class="ncta" style="display:inline-block;text-decoration:none" href="https://cal.com/sakshi-aydh0f/discovery-call" target="_blank" rel="noopener" data-cal-namespace="discovery-call" data-cal-link="sakshi-aydh0f/discovery-call" data-cal-config='{"layout":"month_view"}'><span class="ncta-long">Book a free call</span><span class="ncta-short">Book a call</span></a>
   </div>
 </nav>
 
@@ -454,7 +553,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
       <div class="split reveal">
         <span class="mono mlab"><b>( 02 )</b> Currently</span>
         <div>
-          <p class="lead">I'm researching how AI products should be <b>designed, evaluated, priced, and adopted.</b></p>
+          <p class="lead">I work with founders on where AI actually belongs in a product, and I stay close to <b>how AI products should be designed, evaluated, and priced.</b></p>
           <div class="explore-chips">
             <span class="pill-tag">AI Agents</span><span class="pill-tag">Multi-Agent Systems</span><span class="pill-tag">MCP</span><span class="pill-tag">RAG</span><span class="pill-tag">AI Evaluation &amp; Observability</span><span class="pill-tag">Langfuse</span><span class="pill-tag">AI API Pricing</span><span class="pill-tag">Human–AI Collaboration</span><span class="pill-tag">Voice Interfaces</span>
           </div>
@@ -469,20 +568,20 @@ footer{border-top:1px solid var(--line);margin-top:20px}
     <div class="shead reveal"><div><span class="mono mlab"><b>( 03 )</b> Experience</span><h2 class="h2std">The path so far.</h2><p class="sub">I started by building. Every step taught me a different way products fail. <b style="color:var(--text)">That's the real qualification.</b></p></div></div>
     <div class="tl reveal">
       <div class="titem">
-        <div class="thead"><div class="trole">Independent Product &amp; Web Consultant</div><span class="tdate">2023 – 2024</span></div>
+        <div class="thead"><div class="trole">Independent Product &amp; Web Consultant</div><span class="tdate">Apr 2023 – Dec 2023</span></div>
         <p class="tstory">Worked with founders from idea to execution: discovery, MVP planning, design, and full-stack development. That's where I learned the most expensive mistake in early products isn't bad code. <b>It's confident code in the wrong direction.</b> One of those engagements became the Platform → Wedge story: a company redirected before any engineering was committed.</p>
       </div>
       <div class="titem">
-        <div class="thead"><div class="trole">PM, Documentation &amp; Developer Experience · Vymo</div><span class="tdate">2024</span></div>
+        <div class="thead"><div class="trole">Product Writer · Vymo</div><span class="tdate">Jan 2024 – Dec 2024</span></div>
         <p class="tstory">Moved to where Product, Engineering, and Developer Experience collide, owning API documentation and developer onboarding. Writing docs for developers taught me something no PM course does: <b>if you can't explain a product clearly, the product isn't clear.</b></p>
       </div>
       <div class="titem">
-        <div class="thead"><div class="trole">Product Manager · Only Maldives</div><span class="tdate">2025</span></div>
-        <p class="tstory">Ran product discovery end to end. Journey mapping, stakeholder workshops, competitor research, turning conflicting inputs into <b>decisions a team could actually act on.</b></p>
+        <div class="thead"><div class="trole">Product Manager, Contract · Travel &amp; Hospitality Startup</div><span class="tdate">Mar 2025 – Mar 2026</span></div>
+        <p class="tstory"><span style="color:var(--muted);font-size:13px">Client under NDA</span><br>Ran product discovery end to end. Journey mapping, stakeholder workshops, competitor research, turning conflicting inputs into <b>decisions a team could actually act on.</b></p>
       </div>
       <div class="titem">
-        <div class="thead"><div class="trole">Independent AI Product Research</div><span class="tdate">2026 – Present</span></div>
-        <p class="tstory">Gone deep on the question I think matters most this decade: <b>how AI products should be designed, evaluated, and priced.</b> The Langfuse teardown and API Docs Copilot are what that research looks like in practice, and it's what I now bring to every client engagement.</p>
+        <div class="thead"><div class="trole">Product Consultant · AI &amp; Product Strategy</div><span class="tdate">Mar 2026 – Present</span></div>
+        <p class="tstory">Working with early-stage founders on what to build, and whether AI belongs in it, before engineering starts: <b>product discovery, AI strategy, pricing, and developer experience.</b> Between engagements I go deep on how AI products should be designed, evaluated, and priced. The Langfuse teardown and API Docs Copilot are what that looks like in practice, and it's what I bring to every client.</p>
       </div>
     </div>
   </div>
